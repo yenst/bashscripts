@@ -1,0 +1,47 @@
+{
+  "name": "project-finder",
+  "title": "Project Finder",
+  "description": "Quickly open projects in your favorite IDE",
+  "icon": "extension-icon.png",
+  "author": "jens",
+  "categories": ["Developer Tools", "Productivity"],
+  "license": "MIT",
+  "commands": [
+    {
+      "name": "index",
+      "title": "Find Project",
+      "description": "Browse and open projects in your preferred IDE",
+      "mode": "view"
+    }
+  ],
+  "preferences": [
+    {
+      "name": "projectDirs",
+      "title": "Project Directories",
+      "description": "Comma-separated list of directories containing projects (e.g., ~/projects, ~/work)",
+      "type": "textfield",
+      "required": true,
+      "default": "~/projects"
+    }
+  ],
+  "dependencies": {
+    "@raycast/api": "^1.83.1",
+    "@raycast/utils": "^1.17.0"
+  },
+  "devDependencies": {
+    "@raycast/eslint-config": "^1.0.11",
+    "@types/node": "22.5.5",
+    "@types/react": "18.3.5",
+    "eslint": "^8.57.0",
+    "prettier": "^3.3.3",
+    "typescript": "^5.5.4"
+  },
+  "scripts": {
+    "build": "ray build",
+    "dev": "ray develop",
+    "fix-lint": "ray lint --fix",
+    "lint": "ray lint",
+    "prepublishOnly": "echo \"\\n\\nIt seems like you are trying to publish the Raycast extension to npm.\\n\\nIf you did intend to publish it to npm, remove the \\`prepublishOnly\\` script and rerun \\`npm publish\\` again.\\nIf you wanted to publish it to the Raycast Store instead, use \\`npm run publish\\` instead.\\n\\n\" && exit 1",
+    "publish": "npx @raycast/api@latest publish"
+  }
+}
